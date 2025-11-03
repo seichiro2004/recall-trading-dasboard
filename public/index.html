@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Recall Trading Dashboard</title>
+	<link rel="stylesheet" href="/style.css" />
+	<style>
+		/* small override for demo */
+		main { max-width:1100px; margin:0 auto; }
+	</style>
+</head>
+<body>
+	<div class="container">
+		<aside class="sidebar">
+			<h1>Recall Trading</h1>
+			<p class="agent-info">Agent: <a href="https://app.recall.network/agents/b3a80008-bc75-473a-b3eb-8f6166c8b550" target="_blank">b3a80008...</a></p>
+			<button id="nav-trade" class="nav-btn active">Manual Trade</button>
+			<button id="nav-portfolio" class="nav-btn">Portfolio</button>
+		</aside>
+
+		<main class="main">
+			<section id="trade-section" class="panel">
+				<h2>Manual Trade</h2>
+				<form id="trade-form">
+					<div class="row">
+						<label>From Chain</label>
+						<select name="fromChain" required>
+							<option value="evm">EVM</option>
+							<option value="svm">SVM</option>
+						</select>
+
+						<label>From Specific</label>
+						<select name="fromSpecific" required>
+							<option value="eth">Ethereum</option>
+							<option value="base">Base</option>
+							<option value="bnb">BNB</option>
+							<option value="btc">Bitcoin</option>
+							<option value="arbitrum">Arbitrum</option>
+							<option value="optimism">Optimism</option>
+							<option value="polygon">Polygon</option>
+							<option value="tron">Tron</option>
+                            <option value="solana">Solana</option>
+						</select>
+					</div>
+
+					<div class="row">
+						<label>To Chain</label>
+						<select name="toChain" required>
+							<option value="evm">EVM</option>
+							<option value="svm">SVM</option>
+						</select>
+
+						<label>To Specific</label>
+						<select name="toSpecific" required>
+							<option value="eth">Ethereum</option>
+							<option value="base">Base</option>
+							<option value="bnb">BNB</option>
+							<option value="btc">Bitcoin</option>
+							<option value="arbitrum">Arbitrum</option>
+							<option value="optimism">Optimism</option>
+							<option value="polygon">Polygon</option>
+							<option value="tron">Tron</option>
+                            <option value="solana">Solana</option>
+						</select>
+					</div>
+
+					<div class="row">
+						<label>Choose</label>
+						<select name="choose" required>
+							<option value="buy">Buy</option>
+							<option value="sell">Sell</option>
+						</select>
+
+						<label>Amount</label>
+						<input type="number" name="amount" step="any" required />
+					</div>
+
+					<div class="row">
+						<label>From Token</label>
+						<input type="text" name="fromToken" required placeholder="e.g. USDC" />
+
+						<label>To Token</label>
+						<input type="text" name="toToken" required placeholder="e.g. ETH" />
+					</div>
+
+					<div class="row">
+						<label>Reason</label>
+						<input type="text" name="reason" placeholder="(optional)" />
+					</div>
+
+					<div class="actions">
+						<button type="submit">Submit Trade</button>
+					</div>
+				</form>
+
+				<div id="trade-result" class="result"></div>
+			</section>
+
+			<section id="portfolio-section" class="panel hidden" style="margin-top:20px;">
+				<h2>Portfolio Manager</h2>
+				<div class="balance-row">
+					<div id="portfolio-balance">Balance: <span id="balance-values">-</span></div>
+					<button id="refresh-balance" class="small">Refresh</button>
+				</div>
+				<div id="portfolio-list">Loading...</div>
+
+				<hr />
+				<h3>Address Book</h3>
+				<form id="address-form" class="address-form">
+					<div class="row"><label>Label</label><input name="label" placeholder="e.g. USDC" /></div>
+					<div class="row"><label>Address</label><input name="address" placeholder="0x... or token id" required /></div>
+					<div class="row"><label>Chain</label><input name="chain" placeholder="eth" /></div>
+					<div class="actions"><button type="submit">Add Address</button></div>
+				</form>
+				<div id="addresses-list">Loading addresses...</div>
+				<div id="verify-result" class="result"></div>
+			</section>
+		</main>
+	</div>
+
+
+	<script src="/app.js"></script>
+</body>
+</html>
